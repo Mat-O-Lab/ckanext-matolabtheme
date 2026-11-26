@@ -67,31 +67,6 @@ landing page, footer, header navigation and dataset item templates are ours and 
 
 The helper `h.matolabtheme_is_midnight_blue()` returns the active theme if you want to branch in your own templates.
 
-### Banners
-Header (`banner_top.svg`) and footer (`banner_bottom.svg`) are crisp SVG files —
-a teal gradient with flowing sinusoidal wave lines. Upload replacements or set
-an external URL via **Admin → Theme Config**.
-
-### Colors
-On first load the plugin seeds `ckan.site_custom_css` with a default navy CSS
-variable palette (if no custom CSS is already configured):
-
-```css
-:root {
-  --bs-primary: #1a3d5c;
-  --bs-primary-rgb: 26, 61, 92;
-  --bs-secondary: #4a7fa5;
-  --bs-secondary-rgb: 74, 127, 165;
-  --bs-body-bg: #f0f4f7;
-  --bs-body-bg-rgb: 240, 244, 247;
-}
-```
-
-The same tokens are also set in `style.css`, so the palette applies even when the custom CSS field is used for
-something else. To customise colors go to **Admin → Config → Custom CSS** and override any CSS variable — no restart
-required. Clearing the field restores the plugin defaults on the next restart. On midnight-blue, `--bs-primary` also
-drives links, buttons, form labels, active navigation items and facet headers, so one variable recolours the whole site.
-
 ## Config settings
 
 All options are read from `ckan.ini` or from environment variables with the `CKANINI__` prefix
