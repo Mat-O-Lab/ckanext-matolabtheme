@@ -109,7 +109,34 @@ All options are read from `ckan.ini` or from environment variables with the `CKA
 | `ckanext.matolabtheme.favicon` | `/static/Logo.svg` | Favicon |
 | `ckanext.matolabtheme.attribution_logo` | `/static/Logo.svg` | "Provided by" logo in the footer |
 
-Banners, favicon and attribution logo can also be uploaded in **Admin → Theme Config**. Example `.env` for Docker:
+Banners, favicon and attribution logo can also be uploaded in **Admin → Theme Config**.
+
+### Enabling image uploads
+
+The upload widget in Admin → Theme Config requires CKAN's file storage to be configured. Add these settings:
+
+**`ckan.ini`** (or `.env` with `CKANINI__` prefix for Docker):
+
+```ini
+# Path where uploaded files are stored (must be writable by the CKAN process)
+ckan.storage_path = /var/lib/ckan/default
+
+# Allow image uploads from the admin config UI
+ckan.upload.admin.types = image
+```
+
+Docker `.env` equivalents:
+
+```bash
+CKANINI__CKAN__STORAGE_PATH=/var/lib/ckan/default
+CKANINI__CKAN__UPLOAD__ADMIN__TYPES=image
+```
+
+Without `ckan.storage_path` the upload button is hidden and the URL field is shown instead (defaults still work). Without `ckan.upload.admin.types` including `image`, uploads are rejected with a type error.
+
+Uploaded files are served from `/uploads/admin/<filename>`. The storage path must survive container restarts — in Docker bind-mount or volume it.
+
+Example `.env` for Docker:
 
 ```bash
 CKANINI__CKANEXT__MATOLABTHEME__CONTACT_URL=<url to contact site>

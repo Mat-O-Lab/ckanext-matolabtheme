@@ -48,11 +48,6 @@ class ThemeConfigView(MethodView):
                 )
             )
             
-            # Set dark_mode based on whether the checkbox was checked
-            data_dict["ckanext.matolabtheme.dark_mode"] = (
-                "ckanext.matolabtheme.dark_mode" in req
-            )
-            del data_dict["ckanext.matolabtheme.dark_mode"]
             del data_dict["save"]
             
             # Handle uploads
