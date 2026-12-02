@@ -39,6 +39,18 @@ class MatolabthemePlugin(plugins.SingletonPlugin, DefaultTranslation):
 
     def declare_config_options(self, declaration: Declaration, key: Key):
 
+        # ckan.upload.admin.* is not declared in CKAN core, so config.get()
+        # returns a raw string instead of a list, breaking is_supported_type().
+        # Declare them here so the config system returns proper lists.
+        declaration.declare_list(
+            key.ckan.upload.admin.types,
+            ["image"],
+        )
+        declaration.declare_list(
+            key.ckan.upload.admin.mimetypes,
+            ["image/png", "image/gif", "image/jpeg", "image/svg+xml", "image/webp"],
+        )
+
         declaration.annotate("matolabtheme")
         group = key.ckanext.matolabtheme
         declaration.declare(group.contact_url, "https://github.com/Mat-O-Lab")
