@@ -110,6 +110,19 @@ def is_midnight_blue() -> bool:
     return toolkit.config.get("ckan.base_templates_folder") == MIDNIGHT_BLUE_TEMPLATES
 
 
+def admin_uploads_enabled() -> bool:
+    """Return True when admin image uploads are configured.
+
+    CKAN 2.12 added an optional storage_type argument to uploads_enabled().
+    Older versions accept no arguments. This wrapper handles both.
+    """
+    h = toolkit.h
+    try:
+        return h.uploads_enabled("admin")
+    except TypeError:
+        return h.uploads_enabled()
+
+
 def get_helpers():
     return {
         "theme_config": theme_config,
@@ -117,4 +130,5 @@ def get_helpers():
         "custom_build_nav_main": custom_build_nav_main,
         "contact_url": contact_url,
         "matolabtheme_is_midnight_blue": is_midnight_blue,
+        "matolabtheme_admin_uploads_enabled": admin_uploads_enabled,
     }
