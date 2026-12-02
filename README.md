@@ -130,6 +130,7 @@ Docker `.env` equivalents:
 ```bash
 CKANINI__CKAN__STORAGE_PATH=/var/lib/ckan/default
 CKANINI__CKAN__UPLOAD__ADMIN__TYPES=image
+CKANINI__CKAN__UPLOAD__ADMIN__MIMETYPES="image/png image/gif image/jpeg image/svg+xml image/webp"
 ```
 
 Without `ckan.storage_path` the upload button is hidden and the URL field is shown instead (defaults still work). Without `ckan.upload.admin.types` including `image`, uploads are rejected with a type error.
